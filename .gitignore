@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+# compiled MPI binaries (Q1 / Q2)
+q1_mpi_p2p/prog1a
+q1_mpi_p2p/prog1b_blocking
+q1_mpi_p2p/prog1b_nonblocking
+q1_mpi_p2p/prog1c
+q2_mpi_collectives/prog2a
+q2_mpi_collectives/prog2b
+q2_mpi_collectives/prog2c
