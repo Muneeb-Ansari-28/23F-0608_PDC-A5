@@ -1,0 +1,6 @@
+$ mpirun --oversubscribe -np 4 ./q1_mpi_p2p/prog1a
+P0: initialised x = 42, sending 42 to P1
+P1: received 42 from P0, multiplied by 2, sending 84 to P2
+P2: received 84 from P1, added 10, sending 94 to P3
+P3: received 94 from P2. Final value = 94
+Chain: 42 -> 84 -> 94 -> printed by P3
