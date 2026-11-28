@@ -1,0 +1,4 @@
+$ mpirun --oversubscribe -np 3 ./q1_mpi_p2p/prog1c
+Process 0 recv_buf = [0, 10, 20]  verification: PASS
+Process 1 recv_buf = [1, 11, 21]  verification: PASS
+Process 2 recv_buf = [2, 12, 22]  verification: PASS
