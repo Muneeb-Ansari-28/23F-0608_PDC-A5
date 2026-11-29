@@ -1,0 +1,11 @@
+$ mpirun --oversubscribe -np 2 ./q2_mpi_collectives/prog2c
+p = 2, rows per process = 4
+Parallel y = [168, 204, 240, 276, 312, 348, 384, 420]
+Serial   y = [168, 204, 240, 276, 312, 348, 384, 420]
+Comparison: PASS (parallel == serial)
+
+$ mpirun --oversubscribe -np 4 ./q2_mpi_collectives/prog2c
+p = 4, rows per process = 2
+Parallel y = [168, 204, 240, 276, 312, 348, 384, 420]
+Serial   y = [168, 204, 240, 276, 312, 348, 384, 420]
+Comparison: PASS (parallel == serial)
