@@ -1,0 +1,6 @@
+$ mpirun --oversubscribe -np 4 ./q2_mpi_collectives/prog2b 2 100000
+Process 0: range [2, 25000] -> 2762 primes
+Process 1: range [25001, 49999] -> 2371 primes
+Process 2: range [50000, 74998] -> 2260 primes
+Process 3: range [74999, 100000] -> 2199 primes
+Total primes between 2 and 100000: 9592
