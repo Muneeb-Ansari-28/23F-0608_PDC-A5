@@ -1,0 +1,14 @@
+$ mpirun --oversubscribe -np 1 ./q2_mpi_collectives/prog2a
+p = 1, N = 1000000
+Global sum = 500000500000, expected = 500000500000 -> PASS
+Elapsed time = 0.013347 s
+
+$ mpirun --oversubscribe -np 2 ./q2_mpi_collectives/prog2a
+p = 2, N = 1000000
+Global sum = 500000500000, expected = 500000500000 -> PASS
+Elapsed time = 0.008689 s
+
+$ mpirun --oversubscribe -np 4 ./q2_mpi_collectives/prog2a
+p = 4, N = 1000000
+Global sum = 500000500000, expected = 500000500000 -> PASS
+Elapsed time = 0.014400 s
