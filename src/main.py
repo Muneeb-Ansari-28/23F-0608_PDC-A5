@@ -5,7 +5,8 @@ Workload (Option 3): estimate pi from n random points in the unit square.
   * serial_pi(n)          - vectorised NumPy, chunked (this is T_S)
   * parallel_pi(n, p)     - multiprocessing.Pool with p workers, n/p samples each
 Runs p = 1,2,4,8 and n = 1e6,1e7,1e8, 5 repeats each, saves raw timings to
-results/raw_timings.csv (columns: workload, n, p, run, time_sec).
+results/raw_timings.csv (columns: workload, n, p, run, time_sec), then calls
+metrics.py and plot.py so ONE command runs everything:
 
     python src/main.py            # full run
     python src/main.py --quick    # small sizes, for a fast smoke test
@@ -13,6 +14,7 @@ results/raw_timings.csv (columns: workload, n, p, run, time_sec).
 import argparse
 import csv
 import os
+import sys
 import time
 from multiprocessing import Pool
 
@@ -101,6 +103,12 @@ def main():
     sizes, repeats = ([10**5, 10**6], 2) if args.quick else (SIZES, REPEATS)
     run_benchmarks(sizes, PROCS, repeats)
 
+    # Chain into the analysis stages so one command does everything
+    sys.path.insert(0, HERE)
+    import metrics
+    import plot
+    metrics.main()
+    plot.main()
 
 
 if __name__ == "__main__":
